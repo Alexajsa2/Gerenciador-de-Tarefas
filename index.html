@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas - Projeto Final JS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+     
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Board de Tarefas</h1>
+        <section id="create-todo-section">
+            <form id="create-todo-form">
+                <input 
+                    type="text" 
+                    id="description" 
+                    name="description"
+                    class="input-description"
+                    aria-label="Qual a tarefa?"
+                    placeholder="Nome da tarefa"
+                    required/>
+                    <input 
+                    type="text" 
+                    id="ticket" 
+                    name="ticket"
+                    class="input-description"
+                    aria-label="Qual a área?"
+                    placeholder="Etiqueta"
+                    required/>
+                <button type="submit" id="save-task" class="add-task-btn">+</button>
+            </form>
+        </section>
+        <section class="todo-list-section">
+            <ul id="todo-list"></ul>
+        </section>
+        <footer>
+            <img src="icons/Line 1.png">
+            <p id="counter">0 Tarefas concluídas</p>
+        </footer>
+    </main>
+</body>
+</html>
