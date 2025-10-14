@@ -9,11 +9,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
      
     <link rel="stylesheet" href="style.css">
-    <script src="index.js"></script>
+    <script src="index.js" defer></script>
 </head>
 <body>
     <main>
-        <h1>Board de Tarefas</h1>
+        <header>
+            <h1>Board de Tarefas</h1>
+        </header>
         <section id="create-todo-section">
             <form id="create-todo-form">
                 <input 
@@ -40,7 +42,7 @@
         </section>
         <footer>
             <img src="icons/Line 1.png">
-            <p id="counter">0 Tarefas concluídas</p>
+            <p id="counter" aria-live="polite" aria-atomic="true">0 Tarefas concluídas</p>
         </footer>
     </main>
 </body>

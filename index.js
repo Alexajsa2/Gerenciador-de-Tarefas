@@ -59,8 +59,8 @@ const createTaskListItem = (task, checkbox) => {
 
     updateTaskButton.onclick = () => {
         const tasks = getTasksFromLocalStorage();
-        const updatedTasks = tasks.map((tasks) =>
-            parseInt(tasks.id) === parseInt(task.id) ? { ...task, checked: true } : task
+        const updatedTasks = tasks.map((t) =>
+            parseInt(t.id) === parseInt(task.id) ? { ...t, checked: true } : t
         );
 
         setTasksInLocalStorage(updatedTasks);
@@ -71,7 +71,7 @@ const createTaskListItem = (task, checkbox) => {
         updateTaskButton.replaceWith(createCheckedIcon());
 
         updateCounter();
-
+        
         updateTaskButton.disabled = true;
 
     };
