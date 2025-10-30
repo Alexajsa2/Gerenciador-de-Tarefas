@@ -57,6 +57,34 @@ const createTaskListItem = (task, checkbox) => {
     updateTaskButton.textContent = 'Concluir';
     updateTaskButton.ariaLabel = 'Marcar como concluída';
 
+    const createCheckedIcon = () => {
+        const img = document.createElement('img');
+        img.src = 'icons/Checked.png';
+        img.alt = 'Concluída';
+        img.classList.add('checked-icon');
+        img.style.cursor = "pointer";
+
+        img.onclick = () => {
+            const tasks = getTasksFromLocalStorage();
+            const updatedTasks = tasks.map((t) =>
+                parseInt(t.id) === parseInt(task.id)
+                ? {...t, checked: false}
+                : t
+            );
+
+            setTasksInLocalStorage(updatedTasks);
+
+            const taskLi = document.getElementById(task.id);
+            taskLi.classList.remove('checked');
+
+            img.replaceWith(updateTaskButton);
+
+            updateCounter();
+        };
+
+        return img;
+    };
+
     updateTaskButton.onclick = () => {
         const tasks = getTasksFromLocalStorage();
         const updatedTasks = tasks.map((t) =>
@@ -80,9 +108,8 @@ const createTaskListItem = (task, checkbox) => {
 
     if (task.checked) {
         toDo.classList.add('checked');
-
-    toDo.appendChild(checkbox);
-    toDo.appendChild(createCheckedIcon());
+        toDo.appendChild(checkbox);
+        toDo.appendChild(createCheckedIcon());
     } else {
         toDo.appendChild(checkbox);
         toDo.appendChild(updateTaskButton);
@@ -91,15 +118,7 @@ const createTaskListItem = (task, checkbox) => {
     list.appendChild(toDo);
 
     return toDo;
-};
-
-const createCheckedIcon = () => {
-    const img = document.createElement('img');
-    img.src = 'icons/Checked.png';
-    img.alt = 'Concluída';
-    img.classList.add('checked-icon');
-    return img;
-};
+}
 
 const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -191,4 +210,9 @@ window.onload = function() {
     })
 
     updateCounter();
-}
+
+    const removeCompletedBtn = document.getElementById('remove-completed');
+    if (removeCompletedBtn) {
+        removeCompletedBtn.addEventListener('click', removeDoneTasks);
+    }
+};

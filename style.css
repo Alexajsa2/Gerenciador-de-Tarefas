@@ -134,15 +134,15 @@ main {
     }
 }
 
-.remove-done-tasks-btn {
+#remove-completed {
     box-sizing: border-box;
-    height: 3.6rem;
-    background-color: #8f49e7;
+    height: 3rem;
+    background-color: grey;
     color: #fff;
     border: none;
     border-radius: .4rem;
     cursor: pointer;
-    padding: 0 1.6rem;
+    align-self: flex-end;
 
     &:hover {
         opacity: .7;
@@ -153,10 +153,13 @@ footer {
     width: 100%;
 }
 
+footer div {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
 #counter {
-    width: 100%;
-    display: inline-block;
-    text-align: right;
     font-size: 1.4rem;
     color: #B1BACB;
 }
@@ -207,7 +210,8 @@ footer {
 @media (max-width: 768px) {
 main {
     width: 36rem;
-    height: 99rem;
+    min-height: 58.4rem;
+    height: auto;
     background: #fff;
     border-radius: 1.6rem;
     padding: 3.2rem  4rem;
@@ -234,11 +238,13 @@ main {
     align-content: center;
 
     & > ul {
-        height: 99rem;
+        min-height: 35rem;
+        height: auto;
+        overflow: auto;
     }
     & > ul > li {
         display: block;
-        height: 16rem;
+        height: auto;
         width: 31rem;
         padding-top: .5rem;
     }
